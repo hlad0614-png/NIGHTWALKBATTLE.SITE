@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Night Walk Battle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050816;
+    color:white;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+/* Background */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:
+    radial-gradient(circle at top left,#6a00ff55,transparent 30%),
+    radial-gradient(circle at bottom right,#00f0ff33,transparent 30%);
+    z-index:-1;
+}
+
+/* Navbar */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    left:0;
+    backdrop-filter:blur(10px);
+    background:rgba(0,0,0,0.2);
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-family:'Orbitron',sans-serif;
+    font-weight:800;
+    color:#00e5ff;
+    text-shadow:0 0 10px #00e5ff;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00e5ff;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:120px 8%;
+}
+
+.hero-content{
+    flex:1;
+}
+
+.hero-content h1{
+    font-size:75px;
+    line-height:1.1;
+    font-family:'Orbitron',sans-serif;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#00e5ff,#8f00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+    font-size:18px;
+    color:#b6b6b6;
+    max-width:550px;
+    margin-bottom:35px;
+    line-height:1.8;
+}
+
+.download-btn{
+    display:inline-block;
+    padding:18px 40px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(90deg,#00e5ff,#8f00ff);
+    box-shadow:0 0 25px #00e5ff88;
+    transition:0.4s;
+}
+
+.download-btn:hover{
+    transform:translateY(-5px) scale(1.05);
+}
+
+/* Hero Image */
+
+.hero-image{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-image img{
+    width:320px;
+    animation:float 4s ease-in-out infinite;
+    filter:drop-shadow(0 0 25px #8f00ff);
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+/* Features */
+
+.section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:50px;
+    font-family:'Orbitron',sans-serif;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:35px;
+    transition:0.4s;
+    backdrop-filter:blur(10px);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#00e5ff;
+    box-shadow:0 0 25px #00e5ff33;
+}
+
+.card i{
+    font-size:40px;
+    margin-bottom:20px;
+    color:#00e5ff;
+}
+
+.card h3{
+    margin-bottom:15px;
+    font-size:24px;
+}
+
+.card p{
+    color:#cfcfcf;
+    line-height:1.7;
+}
+
+/* Screenshots */
+
+.screenshots{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.screenshots img{
+    width:100%;
+    border-radius:25px;
+    transition:0.4s;
+    border:2px solid rgba(255,255,255,0.08);
+}
+
+.screenshots img:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 30px #8f00ff55;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+    background:#02030d;
+    margin-top:50px;
+}
+
+footer p{
+    color:#aaa;
+}
+
+.socials{
+    margin-bottom:20px;
+}
+
+.socials a{
+    color:white;
+    font-size:22px;
+    margin:0 12px;
+    transition:0.3s;
+}
+
+.socials a:hover{
+    color:#00e5ff;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.hero-content h1{
+    font-size:55px;
+}
+
+.hero-content p{
+    margin:auto;
+    margin-bottom:35px;
+}
+
+.hero-image{
+    margin-top:50px;
+}
+
+nav ul{
+    display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo">Night Walk Battle</div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Night Walk Battle</h1>
+
+        <p>
+            Play epic tournaments, battle real players, win cash rewards and become the king of the night arena.
+        </p>
+
+        <a href="https://drive.google.com/file/d/19wbkF9vqmye73uMHXYLHWI3ubkeKEr3R/view?usp=drivesdk" class="download-btn">
+            <i class="fa-solid fa-download"></i>
+            Download App
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="https://i.imgur.com/2DhmtJ4.png">
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Game Features</h2>
+    </div>
+
+    <div class="features">
+
+        <div class="card">
+            <i class="fa-solid fa-trophy"></i>
+            <h3>Daily Tournaments</h3>
+            <p>
+                Join exciting daily battles and compete with pro gamers worldwide.
+            </p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            <h3>Cash Rewards</h3>
+            <p>
+                Win real rewards by showing your gaming skills in tournaments.
+            </p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-fire"></i>
+            <h3>Battle Arena</h3>
+            <p>
+                Experience futuristic neon-themed battle rooms and intense gameplay.
+            </p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-users"></i>
+            <h3>Team Up</h3>
+            <p>
+                Create squads, challenge rivals and dominate the leaderboard.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SCREENSHOTS -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>App Screenshots</h2>
+    </div>
+
+    <div class="screenshots">
+
+        <img src="https://picsum.photos/300/600?1">
+        <img src="https://picsum.photos/300/600?2">
+        <img src="https://picsum.photos/300/600?3">
+        <img src="https://picsum.photos/300/600?4">
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="socials">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-discord"></i></a>
+        <a href="#"><i class="fa-brands fa-telegram"></i></a>
+    </div>
+
+    <p>© 2026 Night Walk Battle — All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>
